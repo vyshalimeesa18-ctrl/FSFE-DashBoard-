@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navya - Student Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #9a9af7;
+    color: #112;
+    line-height: 1.6;
+}
+
+header {
+    min-height: 240px;
+    padding: 35px 18px;
+    text-align: center;
+    color: red;
+    background: linear-gradient(135deg, #6d477e, #b56b9d);
+}
+
+nav {
+    background-color: #44444a;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd7ef;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+h2 {
+    color: #137342;
+    margin-bottom: 12px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.profile img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+
+.stat {
+    background-color: #e1efff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stat h3 {
+    font-size: 28px;
+    color: #24558a;
+}
+
+input, select, button {
+    padding: 9px 11px;
+    margin: 5px 4px 5px 0;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+button {
+    background-color: #99598a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #01bfb5;
+}
+
+input, select {
+    width: 100%;
+}
+
+input[readonly] {
+    background-color: #f1edf8;
+    color: #333;
+    cursor: default;
+}
+
+.student-details label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.student-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.student-buttons button {
+    flex: 1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #99977a;
+    color: white;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eef4fa;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 5px;
+    gap: 10px;
+}
+
+.task-item span {
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.dark-mode {
+    background-color: #18212b;
+    color: white;
+}
+
+.dark-mode .card {
+    background-color: #293746;
+    color: white;
+}
+
+.dark-mode h2 {
+    color: #9ecbff;
+}
+
+.dark-mode .stat {
+    background-color: #344b63;
+}
+
+.dark-mode td {
+    border-color: #526171;
+}
+
+.dark-mode .task-item {
+    background-color: #344b63;
+}
+
+footer {
+    background-color: #173b67;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+/* POPUP WINDOW */
+
+.popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    color: #222;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.popup-content h2 {
+    color: #7b2c75;
+    margin-bottom: 15px;
+}
+
+.popup-content select {
+    margin-top: 10px;
+}
+
+.popup-content p {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .profile {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .student-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>Navya - Dashboard</h1>
+    <p>Demonstration of HTML, CSS and JavaScript DOM</p>
+    <p>Roll No: 2620030672</p>
+    <p>Email ID: navya@gmail.com</p>
+
+    <p>
+        Visit the official
+        <a style="color:white"
+           href="https://www.klh.edu.in"
+           target="_blank" rel="noopener">
+           KLH Website
+        </a>
+    </p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#profile">Profile</a>
+    <a href="#statistics">Statistics</a>
+    <a href="#students">Students</a>
+    <a href="#tasks">Tasks</a>
+</nav>
+
+<main class="container">
+
+    <!-- STUDENT PROFILE -->
+
+    <section id="profile" class="card">
+
+        <h2>Student Profile</h2>
+
+        <div class="profile">
+
+            <img src="https://placehold.co/110x110?text=Student"
+                 alt="Student profile image">
+
+            <div>
+                <h3 id="studentName">Student Name: Navya</h3>
+                <p id="studentId">Student ID: 2620030672</p>
+                <p id="sectionId">Section: 14</p>
+
+                <p id="deptId">
+                    Department: Computer Science and Engineering
+                </p>
+
+                <p id="institutionId">
+                    Institution: KLH Deemed to be University
+                </p>
+            </div>
+
+        </div>
+
+        <button onclick="changeName()">Change Name</button>
+        <button onclick="changeId()">Change ID</button>
+        <button onclick="changeSection()">Change Section</button>
+        <button onclick="changedept()">Change Dept</button>
+        <button onclick="changeInstitution()">Change Institution</button>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section id="statistics" class="card">
+
+        <h2>Academic Statistics</h2>
+
+        <div class="grid">
+
+            <div class="stat">
+                <h3 id="totalStudents">120</h3>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat">
+                <h3>8.5</h3>
+                <p>Average GPA</p>
+            </div>
+
+            <div class="stat">
+                <h3>95%</h3>
+                <p>Attendance</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STUDENT TABLE -->
+
+    <section id="students" class="card">
+
+        <h2>Student Information</h2>
+
+        <div style="overflow-x:auto">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Section</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    <tr>
+                        <td>101</td>
+                        <td>Rahul</td>
+                        <td>14</td>
+                        <td>CSE</td>
+                    </tr>
+
+                    <tr>
+                        <td>102</td>
+                        <td>Priya</td>
+                        <td>14</td>
+                        <td>CSE</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- ADD NEW STUDENT -->
+
+    <section class="card">
+
+        <h2>Add New Student</h2>
+
+        <div class="student-details">
+
+            <label for="newId">1. Student ID</label>
+            <input type="text"
+                   id="newId"
+                   placeholder="Entered Student ID will appear here"
+                   readonly>
+
+            <label for="newName">2. Student Name</label>
+            <input type="text"
+                   id="newName"
+                   placeholder="Entered Student Name will appear here"
+                   readonly>
+
+            <label for="newSection">3. Student Section</label>
+            <input type="text"
+                   id="newSection"
+                   placeholder="Selected Section will appear here"
+                   readonly>
+
+            <label for="newDepartment">Department</label>
+
+            <select id="newDepartment">
+                <option value="CSE">Computer Science</option>
+                <option value="ECE">Electronics</option>
+                <option value="IT">Information Technology</option>
+            </select>
+
+        </div>
+
+        <div class="student-buttons">
+
+            <button type="button" onclick="addStudent()">
+                Add Student
+            </button>
+
+            <button type="button" onclick="openSectionPopup()">
+                Add Student Section
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION POPUP -->
+
+    <div class="popup" id="sectionPopup">
+
+        <div class="popup-content">
+
+            <h2>Select Student Section</h2>
+
+            <p>Choose a section between 1 and 14.</p>
+
+            <select id="sectionChoice" onchange="finishStudent()">
+
+                <option value="">Choose Section</option>
+                <option value="1">Section 1</option>
+                <option value="2">Section 2</option>
+                <option value="3">Section 3</option>
+                <option value="4">Section 4</option>
+                <option value="5">Section 5</option>
+                <option value="6">Section 6</option>
+                <option value="7">Section 7</option>
+                <option value="8">Section 8</option>
+                <option value="9">Section 9</option>
+                <option value="10">Section 10</option>
+                <option value="11">Section 11</option>
+                <option value="12">Section 12</option>
+                <option value="13">Section 13</option>
+                <option value="14">Section 14</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- TASK MANAGEMENT -->
+
+    <section id="tasks" class="card">
+
+        <h2>Task Management</h2>
+
+        <input type="text"
+               id="taskInput"
+               placeholder="Enter a new task">
+
+        <button type="button" onclick="addTask()">
+            Add Task
+        </button>
+
+        <div id="taskList"></div>
+
+    </section>
+
+    <!-- DISPLAY SETTINGS -->
+
+    <section class="card">
+
+        <h2>Display Settings</h2>
+
+        <button type="button" id="themeButton">
+            Toggle Dark Mode
+        </button>
+
+        <button type="button" id="themeButton2">
+            Light Mode
+        </button>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>HTML, CSS and DOM Practical Project | Web Technologies</p>
+    <p>Developed for Academic Demonstration</p>
+
+    <p>
+        By Dr. G. Sudhakar, Professor,
+        Department of CSE, KLH Deemed to be University
+    </p>
+
+</footer>
+
+<script>
+
+// CHANGE NAME
+
+function changeName() {
+
+    let name = prompt("Enter the new student name:");
+
+    if (name !== null && name.trim() !== "") {
+
+        document.getElementById("studentName").textContent =
+            "Student Name: " + name.trim();
+
+        alert("Name updated successfully!");
+    }
+}
+
+
+// CHANGE ID
+
+function changeId() {
+
+    let id = prompt("Enter the new student ID:");
+
+    if (id !== null && id.trim() !== "") {
+
+        document.getElementById("studentId").textContent =
+            "Student ID: " + id.trim();
+
+        alert("Student ID updated successfully!");
+    }
+}
+
+
+// CHANGE SECTION
+
+function changeSection() {
+
+    let section = prompt("Enter the new student section:");
+
+    if (section !== null && section.trim() !== "") {
+
+        document.getElementById("sectionId").textContent =
+            "Section: " + section.trim();
+
+        alert("Section updated successfully!");
+    }
+}
+
+
+// CHANGE DEPARTMENT
+
+function changedept() {
+
+    let dept = prompt("Enter the new Department Name:");
+
+    if (dept !== null && dept.trim() !== "") {
+
+        document.getElementById("deptId").textContent =
+            "Department: " + dept.trim();
+
+        alert("Department updated successfully!");
+    }
+}
+
+
+// CHANGE INSTITUTION
+
+function changeInstitution() {
+
+    let inst = prompt("Enter the new Institution Name:");
+
+    if (inst === null) return;
+
+    if (inst.trim() === "") {
+        alert("Please enter a valid institution name.");
+        return;
+    }
+
+    document.getElementById("institutionId").textContent =
+        "Institution: " + inst.trim();
+
+    alert("Institution updated successfully!");
+}
+
+
+// TEMPORARY STUDENT DATA
+
+let newStudent = {
+    id: "",
+    name: "",
+    department: ""
+};
+
+
+// ADD STUDENT BUTTON
+
+function addStudent() {
+
+    // ASK FOR STUDENT NAME
+
+    let name = prompt("Enter Student Name:");
+
+    if (name === null || name.trim() === "") {
+        alert("Please enter a valid student name.");
+        return;
+    }
+
+    // ASK FOR STUDENT ID
+
+    let id = prompt("Enter Student ID:");
+
+    if (id === null || id.trim() === "") {
+        alert("Please enter a valid Student ID.");
+        return;
+    }
+
+    name = name.trim();
+    id = id.trim();
+
+    // CHECK DUPLICATE ID
+
+    let rows = document.querySelectorAll("#studentTable tr");
+
+    for (let row of rows) {
+
+        if (row.cells[0].textContent.trim() === id) {
+            alert("Student ID already exists!");
+            return;
+        }
+    }
+
+    // STORE STUDENT DETAILS
+
+    newStudent.name = name;
+    newStudent.id = id;
+
+    newStudent.department =
+        document.getElementById("newDepartment").value;
+
+    // DISPLAY ENTERED DATA IN THE BOXES
+
+    document.getElementById("newId").value = id;
+
+    document.getElementById("newName").value = name;
+
+    // CLEAR OLD SECTION VALUE
+
+    document.getElementById("newSection").value = "";
+
+    // RESET SECTION DROPDOWN
+
+    document.getElementById("sectionChoice").value = "";
+
+    alert("Student details entered successfully! Now select a section.");
+
+}
+
+
+// OPEN SECTION POPUP
+
+function openSectionPopup() {
+
+    if (newStudent.name === "" || newStudent.id === "") {
+
+        alert("First click Add Student and enter the Student Name and ID.");
+
+        return;
+    }
+
+    document.getElementById("sectionPopup").style.display = "flex";
+
+}
+
+
+// ADD STUDENT AFTER SECTION SELECTION
+
+function finishStudent() {
+
+    let section =
+        document.getElementById("sectionChoice").value;
+
+    if (section === "") return;
+
+    // DISPLAY SELECTED SECTION IN THE BOX
+
+    document.getElementById("newSection").value = section;
+
+    // CREATE TABLE ROW
+
+    let table = document.getElementById("studentTable");
+
+    let row = document.createElement("tr");
+
+    // INSERT ALL STUDENT DETAILS
+
+    [
+        newStudent.id,
+        newStudent.name,
+        section,
+        newStudent.department
+    ].forEach(function(value) {
+
+        let cell = document.createElement("td");
+
+        cell.textContent = value;
+
+        row.appendChild(cell);
+
+    });
+
+    // ADD ROW TO TABLE
+
+    table.appendChild(row);
+
+    // UPDATE TOTAL STUDENTS
+
+    let total = document.getElementById("totalStudents");
+
+    total.textContent = Number(total.textContent) + 1;
+
+    // CLOSE POPUP
+
+    document.getElementById("sectionPopup").style.display = "none";
+
+    // RESET TEMPORARY DATA
+    // The three displayed boxes remain visible.
+
+    newStudent = {
+        id: "",
+        name: "",
+        department: ""
+    };
+
+    document.getElementById("sectionChoice").value = "";
+
+    alert("Student added successfully!");
+
+}
+
+
+// ADD TASK
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+
+    let task = input.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    let taskItem = document.createElement("div");
+
+    taskItem.className = "task-item";
+
+    let taskText = document.createElement("span");
+
+    taskText.textContent = task;
+
+    taskText.addEventListener("click", function() {
+        taskText.classList.toggle("completed");
+    });
+
+    let deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", function() {
+        taskItem.remove();
+    });
+
+    taskItem.appendChild(taskText);
+    taskItem.appendChild(deleteButton);
+
+    document.getElementById("taskList").appendChild(taskItem);
+
+    input.value = "";
+
+}
+
+
+// DARK MODE
+
+document.getElementById("themeButton")
+.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+});
+
+
+// LIGHT MODE
+
+document.getElementById("themeButton2")
+.addEventListener("click", function() {
+
+    document.body.classList.remove("dark-mode");
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)http://127.0.0.1:5500/application.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Feedback and Review Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9e5f5;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #c492f6, #b47cae);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            min-height: 170px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        /* BODY */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .student-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* STUDENT CARDS */
+        .student-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .student-card h2 {
+            text-align: center;
+            color: #70458a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d7b5df;
+        }
+
+        .student-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .student-card th,
+        .student-card td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .student-card th {
+            background-color: #805b91;
+            color: white;
+            width: 40%;
+        }
+
+        .student-card tr:nth-child(even) {
+            background-color: #f3edf7;
+        }
+
+        .student-card tr:hover {
+            background-color: #e8d9f0;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #382849;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 650px) {
+            .student-container {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .student-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER SECTION -->
+    <header>
+        <h1>GUEST FEEDBACK AND REVIEW PORTAL</h1>
+        <p>Student Biodata and Feedback Management</p>
+         <p>Name:Vyshali Meesa</p>
+         <p>Roll No: 2620030674</p>
+         <p>Name:Navya</p>
+          <p>Roll No: 2620030672</p>
+    </header>
+
+
+    <!-- BODY SECTION -->
+    <main class="container">
+
+        <div class="student-container">
+
+            <!-- NAVYA DETAILS -->
+            <section class="student-card">
+
+                <h2>Student 1 - Navya</h2>
+
+                <table>
+                    <tbody><tr>
+                        <th>Student Name</th>
+                        <td>Navya</td>
+                    </tr>
+
+                    <tr>
+                        <th>Student ID</th>
+                        <td>2620030672</td>
+                    </tr>
+
+                        <tr>
+                            <th>Subject</th>
+                            <td>FSFE</td>
+                        </tr>
+
+                    <tr>
+                        <th>Section</th>
+                        <td>14</td>
+                    </tr>
+
+                    <tr>
+                        <th>Department</th>
+                        <td>Computer Science and Engineering</td>
+                    </tr>
+
+                    <tr>
+                        <th>Institution</th>
+                        <td>KLH Deemed to be University</td>
+                    </tr>
+
+                    <tr>
+                        <th>Email</th>
+                        <td>tnavya@klh.edu.in</td>
+                    </tr>
+
+                    <tr>
+                        <th>Dashboard :</th>
+                        <td><a href="http://127.0.0.1:5500/dashboard2.html">View Dashboard</a></td>
+                    </tr>
+
+                </tbody></table>
+
+            </section>
+
+
+            <!-- VYSHALI DETAILS -->
+            <section class="student-card">
+
+                <h2>Student 2 - Vyshali</h2>
+
+                <table>
+                    <tbody><tr>
+                        <th>Student Name</th>
+                        <td>Vyshali</td>
+                    </tr>
+
+                    <tr>
+                        <th>Student ID</th>
+                        <td>2620030674</td>
+                    </tr>
+
+                    <tr>
+                        <th>Subject</th>
+                        <td>FSFE</td>
+                    </tr>
+
+                    <tr>
+                        <th>Section</th>
+                        <td>14</td>
+                    </tr>
+
+                    <tr>
+                        <th>Department</th>
+                        <td>Computer Science and Engineering</td>
+                    </tr>
+
+                    <tr>
+                        <th>Institution</th>
+                        <td>KLH Deemed to be University</td>
+                    </tr>
+
+                    <tr>
+                        <th>Email</th>
+                        <td>meesavyshali@klh.edu.in</td>
+                    </tr>
+
+                    <tr>
+                        <th>Dashboard :</th>
+                        <td><a href="http://127.0.0.1:5500/index.html">View Dashboard</a></td>
+                    </tr>
+                </tbody></table>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER SECTION -->
+    <footer>
+        <p><strong>Guest Feedback and Review Portal</strong></p>
+
+        <p>Developed using HTML, CSS and JavaScript</p>
+
+        <p>Web Development Practical Project | 2026</p>
+
+        <p>KLH Deemed to be University</p>
+    </footer>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
